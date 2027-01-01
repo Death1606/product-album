@@ -74,6 +74,38 @@ button, input, select, textarea {
   }
 }
 
+@keyframes spiralBreathe {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 /* Soft Frosted Album Folio with Blurred Spiral Floral Aura */
 .royal-board {
   background: var(--ivory-frost);
@@ -250,6 +282,11 @@ button, input, select, textarea {
   padding: 1px 7px;
   font-size: 0.76rem;
   font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.saved-pill:hover .saved-count {
+  animation: badgePulse 0.8s ease;
 }
 
 /* Editorial Section Headings */
@@ -318,6 +355,7 @@ button, input, select, textarea {
     rgba(216, 27, 96, 0.16)
   );
   filter: blur(28px);
+  animation: spiralBreathe 24s linear infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -484,7 +522,8 @@ button, input, select, textarea {
   box-shadow: var(--shadow-plate);
   position: relative;
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  animation: cardFloatIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.35s ease;
 }
 
 .product-card::before {
@@ -1299,5 +1338,13 @@ button, input, select, textarea {
   }
   .floating-inquiry-bar {
     padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
