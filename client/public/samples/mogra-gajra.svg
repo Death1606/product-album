@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F8EED8"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#B6822E" stroke-width="4"/>
+  <!-- Woven mogra crescent -->
+  <path d="M 180 280 Q 400 450 620 280" fill="none" stroke="#FFFDF9" stroke-width="46" stroke-linecap="round"/>
+  <path d="M 180 280 Q 400 450 620 280" fill="none" stroke="#D7CEB8" stroke-width="46" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <circle cx="230" cy="315" r="18" fill="#B6242C"/>
+  <circle cx="400" cy="365" r="22" fill="#B6242C"/>
+  <circle cx="570" cy="315" r="18" fill="#B6242C"/>
+  <text x="400" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#5E1014" font-weight="bold">Fragrant Mogra Bridal Gajra Set</text>
+</svg>

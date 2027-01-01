@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F8ECD4"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#B6822E" stroke-width="4"/>
+  <path d="M 210 110 Q 400 500 590 110" fill="none" stroke="#FAF6EE" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 210 110 Q 400 500 590 110" fill="none" stroke="#D49B35" stroke-width="6" stroke-dasharray="10 10"/>
+  <!-- Lotus flowers -->
+  <g fill="#E57A96" stroke="#8E1C22" stroke-width="2">
+    <ellipse cx="400" cy="335" rx="45" ry="26"/>
+    <ellipse cx="365" cy="325" rx="22" ry="38" transform="rotate(-25 365 325)"/>
+    <ellipse cx="435" cy="325" rx="22" ry="38" transform="rotate(25 435 325)"/>
+    <circle cx="265" cy="215" r="24"/><circle cx="535" cy="215" r="24"/>
+    <circle cx="320" cy="285" r="26"/><circle cx="480" cy="285" r="26"/>
+  </g>
+  <text x="400" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#5E1014" font-weight="bold">Lotus &amp; Pearl Maharaja Haar</text>
+</svg>

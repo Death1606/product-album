@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets (NEVER commit!)
+.env
+server/.env
+client/.env
+*.env.local
+
+# Build & Runtime Outputs
+client/dist/
+server/uploads/
+server/data/
+
+# Standalone Preview HTML (optional)
+Jay-Velnath-Full-Ghar-Preview.html
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
