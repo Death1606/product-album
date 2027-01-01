@@ -31,7 +31,15 @@ body {
   overflow-x: clip;
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
-  background: linear-gradient(135deg, var(--crimson) 0%, #964928 52%, var(--saffron) 100%);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 248, 232, 0.022) 0px,
+      rgba(255, 248, 232, 0.022) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    linear-gradient(135deg, #5e1318 0%, #8f3f22 50%, #c48a34 100%);
   background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.6;
@@ -69,12 +77,14 @@ button, input, select, textarea {
   }
 }
 
-/* Outer Archival Album Folio */
+/* Outer Archival Album Folio with Bookbinding Gold Inlay */
 .royal-board {
-  background: var(--ivory);
-  border: 1px solid var(--gold-hairline);
+  background: linear-gradient(180deg, #fdfaf2 0%, #f9f2e3 100%);
+  border: 1.5px solid var(--gold-solid);
+  outline: 1px solid rgba(184, 138, 56, 0.35);
+  outline-offset: -9px;
   border-radius: 14px;
-  padding: clamp(18px, 3vw, 38px);
+  padding: clamp(20px, 3vw, 40px);
   margin: 22px auto 34px;
   box-shadow: var(--shadow-album);
   position: relative;
@@ -246,27 +256,29 @@ button, input, select, textarea {
   font-size: 0.94rem;
 }
 
-/* Hero Double-Page Album Spread */
+/* Hero Double-Page Album Spread with Mughal Jharokha Arch Mat */
 .hero-spread {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
   gap: clamp(20px, 3vw, 38px);
   align-items: center;
-  background: var(--silk);
-  border: 1px solid var(--gold-hairline);
+  background: linear-gradient(135deg, #f6edd9 0%, #efe2c6 100%);
+  border: 1px solid var(--gold-solid);
+  outline: 1px solid rgba(110, 27, 32, 0.16);
+  outline-offset: -7px;
   border-radius: 12px;
-  padding: clamp(16px, 2.8vw, 30px);
+  padding: clamp(18px, 3vw, 34px);
 }
 
 .hero-plate-frame {
   position: relative;
   background: #ffffff;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 10px;
-  padding: 12px;
+  border: 1.5px solid var(--gold-solid);
+  border-radius: 140px 140px 10px 10px;
+  padding: 16px 14px 12px;
   aspect-ratio: 4 / 3;
   cursor: pointer;
-  box-shadow: var(--shadow-plate);
+  box-shadow: 0 14px 32px rgba(48, 14, 12, 0.14);
   overflow: hidden;
 }
 
@@ -402,21 +414,23 @@ button, input, select, textarea {
 }
 
 .product-card {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #fcf7eb 100%);
   border: 1px solid var(--gold-hairline);
+  border-top: 3px solid var(--crimson);
   border-radius: 10px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow-plate);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
   border-color: var(--gold-solid);
+  border-top-color: var(--gold-solid);
 }
 
 .card-top-icons {
@@ -586,10 +600,12 @@ button, input, select, textarea {
 /* Standard Album Section (FAQ, Contact, Owner) */
 .album-section {
   margin: 26px auto;
-  background: var(--ivory);
-  border: 1px solid var(--gold-hairline);
+  background: linear-gradient(180deg, #fdfaf2 0%, #f9f2e3 100%);
+  border: 1.5px solid var(--gold-solid);
+  outline: 1px solid rgba(184, 138, 56, 0.35);
+  outline-offset: -9px;
   border-radius: 14px;
-  padding: clamp(18px, 3vw, 36px);
+  padding: clamp(20px, 3vw, 38px);
   box-shadow: var(--shadow-album);
   position: relative;
 }

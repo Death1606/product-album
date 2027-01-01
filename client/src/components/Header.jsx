@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Crown, Heart, ShieldCheck } from 'lucide-react';
+import { CheckSquare, Crown, Heart, ShieldCheck } from 'lucide-react';
 
-export default function Header({ lang, setLang, t, savedCount, onOpenSaved }) {
+export default function Header({ lang, setLang, t, savedCount, selectedCount, onOpenSaved, onOpenSelected }) {
   const location = useLocation();
   const navigate = useNavigate();
   const isOwner = location.pathname.startsWith('/owner');
@@ -90,6 +90,12 @@ export default function Header({ lang, setLang, t, savedCount, onOpenSaved }) {
               ગુજરાતી
             </button>
           </div>
+
+          <button type="button" className="saved-pill" onClick={onOpenSelected}>
+            <CheckSquare size={16} color="#6e1b20" />
+            <span>{t.selectedBtn}</span>
+            <span className="saved-count">{selectedCount}</span>
+          </button>
 
           <button type="button" className="saved-pill" onClick={onOpenSaved}>
             <Heart size={16} fill={savedCount > 0 ? '#6e1b20' : 'none'} color="#6e1b20" />

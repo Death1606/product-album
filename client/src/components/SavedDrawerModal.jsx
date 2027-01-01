@@ -8,6 +8,9 @@ export default function SavedDrawerModal({
   savedProducts,
   lang,
   t,
+  title,
+  subtitle,
+  emptyText,
   onRemoveSaved,
   onClearSaved,
   onSendWhatsapp
@@ -31,10 +34,10 @@ export default function SavedDrawerModal({
         </button>
 
         <h2 className="section-title" style={{ textAlign: 'left' }}>
-          {t.savedDrawerTitle}
+          {title || t.savedDrawerTitle}
         </h2>
         <p style={{ color: 'var(--ink-muted)', marginTop: 4, marginBottom: 16 }}>
-          {t.savedDrawerSub}
+          {subtitle || t.savedDrawerSub}
         </p>
 
         {savedProducts.length === 0 ? (
@@ -47,7 +50,7 @@ export default function SavedDrawerModal({
               border: '2px dashed var(--gold-border)'
             }}
           >
-            <p style={{ margin: 0, fontWeight: 600 }}>{t.emptySaved}</p>
+            <p style={{ margin: 0, fontWeight: 600 }}>{emptyText || t.emptySaved}</p>
           </div>
         ) : (
           <>

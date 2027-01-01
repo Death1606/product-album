@@ -25,6 +25,7 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState([]);
 
   const [savedDrawerOpen, setSavedDrawerOpen] = useState(false);
+  const [selectedDrawerOpen, setSelectedDrawerOpen] = useState(false);
   const [whatsappProducts, setWhatsappProducts] = useState(null);
   const [toast, setToast] = useState('');
 
@@ -81,6 +82,11 @@ export default function App() {
     [products, savedIds]
   );
 
+  const selectedProducts = useMemo(
+    () => products.filter((p) => selectedIds.includes(p.id)),
+    [products, selectedIds]
+  );
+
   return (
     <BrowserRouter>
       <Header
@@ -88,7 +94,9 @@ export default function App() {
         setLang={setLang}
         t={t}
         savedCount={savedProducts.length}
+        selectedCount={selectedProducts.length}
         onOpenSaved={() => setSavedDrawerOpen(true)}
+        onOpenSelected={() => setSelectedDrawerOpen(true)}
       />
 
       {toast && <div className="toast-banner">{toast}</div>}
@@ -137,6 +145,7 @@ export default function App() {
               categories={categories}
               products={products}
               settings={settings}
+              lang={lang}
               onRefresh={loadAll}
               onNotify={notify}
             />
@@ -173,6 +182,23 @@ export default function App() {
         onClearSaved={() => setSavedIds([])}
         onSendWhatsapp={(list) => {
           setSavedDrawerOpen(false);
+          setWhatsappProducts(list);
+        }}
+      />
+
+      <SavedDrawerModal
+        isOpen={selectedDrawerOpen}
+        onClose={() => setSelectedDrawerOpen(false)}
+        savedProducts={selectedProducts}
+        lang={lang}
+        t={t}
+        title={t.selectedDrawerTitle}
+        subtitle={t.selectedDrawerSub}
+        emptyText={t.emptySelected}
+        onRemoveSaved={(id) => setSelectedIds((prev) => prev.filter((x) => x !== id))}
+        onClearSaved={() => setSelectedIds([])}
+        onSendWhatsapp={(list) => {
+          setSelectedDrawerOpen(false);
           setWhatsappProducts(list);
         }}
       />

@@ -8,7 +8,7 @@ import FaqSection from '../components/FaqSection';
 import ContactFooter from '../components/ContactFooter';
 import { pickLocalized } from '../i18n/translations';
 
-const ALBUM_PAGE_SIZE = 6;
+const ALBUM_PAGE_SIZE = 10;
 
 export default function HomePage({
   categories,
@@ -193,10 +193,7 @@ export default function HomePage({
                 type="button"
                 className="btn btn-outline"
                 disabled={safePage <= 1}
-                onClick={() => {
-                  setPage((p) => Math.max(1, p - 1));
-                  document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
                 <ChevronLeft size={17} />
                 {t.prevBtn}
@@ -225,10 +222,7 @@ export default function HomePage({
                         key={item}
                         type="button"
                         className={`page-num-btn ${item === safePage ? 'active' : ''}`}
-                        onClick={() => {
-                          setPage(item);
-                          document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => setPage(item)}
                       >
                         {item}
                       </button>
@@ -240,10 +234,7 @@ export default function HomePage({
                 type="button"
                 className="btn btn-outline"
                 disabled={safePage >= totalPages}
-                onClick={() => {
-                  setPage((p) => Math.min(totalPages, p + 1));
-                  document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
                 {t.nextBtn}
                 <ChevronRight size={17} />
