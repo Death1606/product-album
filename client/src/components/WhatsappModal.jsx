@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { Calendar, MessageCircle, Phone, X } from 'lucide-react';
 import { pickLocalized } from '../i18n/translations';
 
+function formatRupees(val) {
+  const num = Number(val);
+  return Number.isFinite(num) ? `₹${num.toLocaleString('en-IN')}` : `₹${val}`;
+}
+
 export default function WhatsappModal({ isOpen, onClose, products, contacts, lang, t }) {
   const [eventDate, setEventDate] = useState('');
   const [eventNote, setEventNote] = useState('');
@@ -24,39 +29,48 @@ export default function WhatsappModal({ isOpen, onClose, products, contacts, lan
   const buildMessage = () => {
     const header =
       lang === 'hi'
-        ? `नमस्ते *जय वेलनाथ फूल घर*, मुझे इन डिज़ाइन के बारे में जानकारी चाहिए:`
+        ? `*जय वेलनाथ फूल घर — पूछताछ*\nनमस्ते! मुझे इन डिज़ाइन के बारे में जानकारी चाहिए:`
         : lang === 'gu'
-          ? `નમસ્તે *જય વેલનાથ ફુલ ઘર*, મને નીચેની ડિઝાઇન વિશે માહિતી જોઈએ છે:`
-          : `Namaste *Jay Velnath Full Ghar*, I would like to inquire about these designs:`;
+          ? `*જય વેલનાથ ફુલ ઘર — પૂછપરછ*\nનમસ્તે! મને નીચેની ડિઝાઇન વિશે માહિતી જોઈએ છે:`
+          : `*Jay Velnath Full Ghar — Inquiry*\nNamaste! I would like to know more about:`;
+
+    const priceWord = lang === 'hi' ? 'कीमत' : lang === 'gu' ? 'કિંમત' : 'Price';
+    const timeWord = lang === 'hi' ? 'समय' : lang === 'gu' ? 'સમય' : 'Time';
+    const photoWord = lang === 'hi' ? 'फ़ोटो' : lang === 'gu' ? 'ફોટો' : 'Photo';
 
     const lines = products.map((p, idx) => {
       const name = pickLocalized(p, 'name', lang);
       const time = pickLocalized(p, 'making_time', lang);
       const link = `${window.location.origin}/product/${p.id}`;
-      return `${idx + 1}. *${name}* (₹${p.price_min} - ₹${p.price_max} | ${time})\n   ${link}`;
+      return [
+        `*${idx + 1}. ${name}*`,
+        `• ${priceWord}: ${formatRupees(p.price_min)} – ${formatRupees(p.price_max)}`,
+        `• ${timeWord}: ${time}`,
+        `• ${photoWord}: ${link}`
+      ].join('\n');
     });
 
     const extra = [];
     if (eventDate.trim()) {
       extra.push(
         lang === 'hi'
-          ? `तारीख: ${eventDate.trim()}`
+          ? `*तारीख:* ${eventDate.trim()}`
           : lang === 'gu'
-            ? `તારીખ: ${eventDate.trim()}`
-            : `Event Date: ${eventDate.trim()}`
+            ? `*તારીખ:* ${eventDate.trim()}`
+            : `*Event Date:* ${eventDate.trim()}`
       );
     }
     if (eventNote.trim()) {
       extra.push(
         lang === 'hi'
-          ? `स्थान / नोट: ${eventNote.trim()}`
+          ? `*स्थान / नोट:* ${eventNote.trim()}`
           : lang === 'gu'
-            ? `સ્થળ / નોંધ: ${eventNote.trim()}`
-            : `Area / Note: ${eventNote.trim()}`
+            ? `*સ્થળ / નોંધ:* ${eventNote.trim()}`
+            : `*Area / Note:* ${eventNote.trim()}`
       );
     }
 
-    const fullText = [header, '', ...lines, ...(extra.length ? ['', ...extra] : [])].join('\n');
+    const fullText = [header, '', lines.join('\n\n'), ...(extra.length ? ['---', ...extra] : [])].join('\n');
     return encodeURIComponent(fullText);
   };
 
