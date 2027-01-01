@@ -1358,69 +1358,7 @@ button, input, select, textarea {
   z-index: 102;
 }
 
-@media (max-width: 960px) {
-  .hero-spread {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .steps-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .card-img-wrap {
-    max-height: 180px;
-  }
-  .stage-grid {
-    grid-template-columns: 1fr;
-  }
-  .owner-settings-form {
-    grid-column: span 1;
-  }
-  .owner-contact-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .header-inner {
-    padding: 8px 0;
-    gap: 8px;
-  }
-  .brand-crest {
-    width: 34px;
-    height: 34px;
-  }
-  .brand-tagline {
-    display: none;
-  }
-  .header-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .nav-links {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-link {
-    padding: 5px 9px;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-  .lang-btn {
-    padding: 4px 8px;
-    font-size: 0.78rem;
-  }
-  .icon-circle-btn {
+.icon-circle-btn {
   position: relative;
   width: 42px;
   height: 42px;
@@ -1545,6 +1483,70 @@ button, input, select, textarea {
 .footer-text-link:hover {
   color: var(--marigold-yellow);
 }
+
+@media (max-width: 960px) {
+  .hero-spread {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card-img-wrap {
+    max-height: 180px;
+  }
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .owner-settings-form {
+    grid-column: span 1;
+  }
+  .owner-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 8px 0;
+    gap: 8px;
+  }
+  .brand-crest {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-tagline {
+    display: none;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-link {
+    padding: 5px 9px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  .saved-pill {
     padding: 5px 10px;
     font-size: 0.8rem;
   }
