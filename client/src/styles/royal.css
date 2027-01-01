@@ -1,18 +1,20 @@
 :root {
-  --crimson: #6e1b20;
-  --crimson-deep: #4c1014;
-  --saffron: #c28836;
-  --gold-hairline: rgba(184, 138, 56, 0.45);
-  --gold-solid: #b88a38;
-  --ivory: #fcf8f0;
-  --silk: #f5ecd9;
-  --ink: #241614;
-  --ink-muted: #6b534b;
-  --whatsapp: #1b7a38;
-  --whatsapp-hover: #145e2b;
-  --shadow-album: 0 18px 48px rgba(38, 10, 10, 0.24);
-  --shadow-plate: 0 8px 24px rgba(38, 10, 10, 0.08);
-  --shadow-hover: 0 16px 36px rgba(38, 10, 10, 0.16);
+  --rose: #d81b60;
+  --rose-deep: #9d174d;
+  --marigold-orange: #f97316;
+  --marigold-yellow: #facc15;
+  --gold-hairline: rgba(249, 115, 22, 0.28);
+  --gold-solid: #ea580c;
+  --ivory-frost: rgba(255, 250, 244, 0.86);
+  --ivory-solid: #fffaf4;
+  --silk-frost: rgba(255, 243, 226, 0.78);
+  --ink: #2b141a;
+  --ink-muted: #6e454d;
+  --whatsapp: #16a34a;
+  --whatsapp-hover: #15803d;
+  --shadow-album: 0 22px 54px rgba(136, 19, 55, 0.24);
+  --shadow-plate: 0 10px 28px rgba(157, 23, 77, 0.1);
+  --shadow-hover: 0 18px 40px rgba(216, 27, 96, 0.2);
 }
 
 *,
@@ -32,14 +34,9 @@ body {
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
   background:
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 248, 232, 0.022) 0px,
-      rgba(255, 248, 232, 0.022) 1px,
-      transparent 1px,
-      transparent 16px
-    ),
-    linear-gradient(135deg, #5e1318 0%, #8f3f22 50%, #c48a34 100%);
+    radial-gradient(circle at 18% 15%, rgba(250, 204, 21, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(216, 27, 96, 0.4), transparent 50%),
+    linear-gradient(135deg, #c2185b 0%, #e11d48 28%, #f97316 64%, #facc15 100%);
   background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.6;
@@ -77,24 +74,48 @@ button, input, select, textarea {
   }
 }
 
-/* Outer Archival Album Folio with Bookbinding Gold Inlay */
+/* Soft Frosted Album Folio with Blurred Spiral Floral Aura */
 .royal-board {
-  background: linear-gradient(180deg, #fdfaf2 0%, #f9f2e3 100%);
-  border: 1.5px solid var(--gold-solid);
-  outline: 1px solid rgba(184, 138, 56, 0.35);
-  outline-offset: -9px;
-  border-radius: 14px;
+  background: var(--ivory-frost);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 24px;
   padding: clamp(20px, 3vw, 40px);
   margin: 22px auto 34px;
   box-shadow: var(--shadow-album);
   position: relative;
+  overflow: hidden;
 }
 
-/* Editorial Ivory Header */
+.royal-board::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 45deg at 50% 50%,
+    rgba(216, 27, 96, 0.12),
+    rgba(249, 115, 22, 0.14),
+    rgba(250, 204, 21, 0.14),
+    rgba(216, 27, 96, 0.12)
+  );
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.royal-board > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Frosted Header */
 .royal-header {
-  background: var(--ivory);
-  border-bottom: 1.5px solid var(--gold-hairline);
-  box-shadow: 0 4px 20px rgba(38, 10, 10, 0.12);
+  background: rgba(255, 250, 244, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 24px rgba(157, 23, 77, 0.12);
   position: sticky;
   top: 0;
   z-index: 45;
@@ -118,26 +139,27 @@ button, input, select, textarea {
 }
 
 .brand-crest {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: var(--crimson);
-  border: 1.5px solid var(--gold-solid);
+  background: conic-gradient(from 120deg, var(--rose), var(--marigold-orange), var(--marigold-yellow), var(--rose));
+  border: 2px solid #ffffff;
   display: grid;
   place-items: center;
-  color: var(--ivory);
+  color: #ffffff;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(216, 27, 96, 0.28);
   transition: transform 0.35s ease;
 }
 
 .brand-block:hover .brand-crest {
-  transform: scale(1.06);
+  transform: rotate(10deg) scale(1.06);
 }
 
 .brand-name {
   font-size: clamp(1.22rem, 2.2vw, 1.58rem);
   font-weight: 700;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   line-height: 1.15;
 }
 
@@ -163,8 +185,8 @@ button, input, select, textarea {
 .nav-link {
   color: var(--ink-muted);
   text-decoration: none;
-  padding: 7px 12px;
-  border-radius: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.9rem;
   transition: color 0.2s ease, background-color 0.2s ease;
@@ -172,24 +194,24 @@ button, input, select, textarea {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--crimson);
-  background: var(--silk);
+  color: var(--rose-deep);
+  background: rgba(249, 115, 22, 0.14);
 }
 
 .lang-switcher {
   display: inline-flex;
-  background: var(--silk);
-  border: 1px solid var(--gold-hairline);
-  border-radius: 8px;
-  padding: 2px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 999px;
+  padding: 3px;
 }
 
 .lang-btn {
   border: none;
   background: transparent;
   color: var(--ink-muted);
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -197,18 +219,18 @@ button, input, select, textarea {
 }
 
 .lang-btn.active {
-  background: var(--crimson);
-  color: var(--ivory);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
 }
 
 .saved-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
-  border: 1px solid var(--gold-hairline);
-  border-radius: 8px;
+  border: 1px solid rgba(216, 27, 96, 0.24);
+  border-radius: 999px;
   padding: 7px 13px;
   font-weight: 600;
   font-size: 0.88rem;
@@ -217,13 +239,13 @@ button, input, select, textarea {
 }
 
 .saved-pill:hover {
-  border-color: var(--crimson);
+  border-color: var(--rose);
   transform: translateY(-1px);
 }
 
 .saved-count {
-  background: var(--crimson);
-  color: var(--ivory);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 0.76rem;
@@ -239,14 +261,14 @@ button, input, select, textarea {
   gap: 14px;
   padding-bottom: 16px;
   margin-bottom: 22px;
-  border-bottom: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.25);
 }
 
 .editorial-header h1,
 .editorial-header h2 {
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 700;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   line-height: 1.15;
 }
 
@@ -256,29 +278,53 @@ button, input, select, textarea {
   font-size: 0.94rem;
 }
 
-/* Hero Double-Page Album Spread with Mughal Jharokha Arch Mat */
+/* Hero Double-Page Spread with Soft Spiral Blur Backdrop */
 .hero-spread {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
   gap: clamp(20px, 3vw, 38px);
   align-items: center;
-  background: linear-gradient(135deg, #f6edd9 0%, #efe2c6 100%);
-  border: 1px solid var(--gold-solid);
-  outline: 1px solid rgba(110, 27, 32, 0.16);
-  outline-offset: -7px;
-  border-radius: 12px;
+  background: var(--silk-frost);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
   padding: clamp(18px, 3vw, 34px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-plate);
+}
+
+.hero-spread::before {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(
+    from 90deg at 50% 50%,
+    rgba(216, 27, 96, 0.16),
+    rgba(249, 115, 22, 0.18),
+    rgba(250, 204, 21, 0.2),
+    rgba(216, 27, 96, 0.16)
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-spread > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-plate-frame {
   position: relative;
-  background: #ffffff;
-  border: 1.5px solid var(--gold-solid);
-  border-radius: 140px 140px 10px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 130px 130px 20px 20px;
   padding: 16px 14px 12px;
   aspect-ratio: 4 / 3;
   cursor: pointer;
-  box-shadow: 0 14px 32px rgba(48, 14, 12, 0.14);
+  box-shadow: 0 14px 32px rgba(157, 23, 77, 0.14);
   overflow: hidden;
 }
 
@@ -297,10 +343,10 @@ button, input, select, textarea {
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: rgba(36, 22, 20, 0.82);
-  color: var(--ivory);
+  background: rgba(43, 20, 26, 0.78);
+  color: #ffffff;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -315,13 +361,13 @@ button, input, select, textarea {
 .hero-product-title {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   font-weight: 700;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   line-height: 1.15;
 }
 
 .editorial-specs {
-  border-top: 1px solid var(--gold-hairline);
-  border-bottom: 1px solid var(--gold-hairline);
+  border-top: 1px solid rgba(249, 115, 22, 0.25);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.25);
   padding: 12px 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -360,7 +406,7 @@ button, input, select, textarea {
   height: 8px;
   border-radius: 999px;
   border: none;
-  background: rgba(110, 27, 32, 0.25);
+  background: rgba(216, 27, 96, 0.25);
   cursor: pointer;
   padding: 0;
   transition: width 0.25s ease, background-color 0.25s ease;
@@ -368,7 +414,7 @@ button, input, select, textarea {
 
 .carousel-dot.active {
   width: 24px;
-  background: var(--crimson);
+  background: linear-gradient(90deg, var(--rose), var(--marigold-orange));
 }
 
 /* Gallery Section & Filter Bar */
@@ -384,29 +430,30 @@ button, input, select, textarea {
 }
 
 .cat-btn {
-  padding: 8px 15px;
-  border-radius: 6px;
-  border: 1px solid var(--gold-hairline);
-  background: #ffffff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  background: rgba(255, 255, 255, 0.8);
   color: var(--ink-muted);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .cat-btn:hover {
-  border-color: var(--crimson);
-  color: var(--crimson);
+  border-color: var(--rose);
+  color: var(--rose-deep);
+  transform: translateY(-1px);
 }
 
 .cat-btn.active {
-  background: var(--crimson);
-  color: var(--ivory);
-  border-color: var(--crimson);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  border-color: transparent;
 }
 
-/* Museum-Matted Product Plates */
+/* Soft-Edged Frosted Cards with Blurred Spiral Gradient Accent */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -414,23 +461,53 @@ button, input, select, textarea {
 }
 
 .product-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fcf7eb 100%);
-  border: 1px solid var(--gold-hairline);
-  border-top: 3px solid var(--crimson);
-  border-radius: 10px;
-  padding: 14px;
+  background: rgba(255, 252, 247, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow-plate);
+  position: relative;
+  overflow: hidden;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(216, 27, 96, 0.16),
+    rgba(249, 115, 22, 0.18),
+    rgba(250, 204, 21, 0.22),
+    rgba(216, 27, 96, 0.16)
+  );
+  filter: blur(22px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.65s ease, opacity 0.35s ease;
+}
+
+.product-card:hover::before {
+  transform: rotate(35deg);
+  opacity: 1;
+}
+
+.product-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .product-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--gold-solid);
-  border-top-color: var(--gold-solid);
+  border-color: rgba(255, 255, 255, 1);
 }
 
 .card-top-icons {
@@ -441,35 +518,36 @@ button, input, select, textarea {
 }
 
 .corner-icon-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid var(--gold-hairline);
-  background: var(--ivory);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink-muted);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .corner-icon-btn:hover {
-  border-color: var(--crimson);
-  color: var(--crimson);
+  border-color: var(--rose);
+  color: var(--rose);
+  transform: scale(1.06);
 }
 
 .corner-icon-btn.saved {
-  background: var(--crimson);
-  color: var(--ivory);
-  border-color: var(--crimson);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .card-img-wrap {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 6px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--silk);
+  background: rgba(255, 245, 232, 0.75);
   cursor: pointer;
 }
 
@@ -486,44 +564,44 @@ button, input, select, textarea {
 
 .availability-badge {
   display: inline-block;
-  padding: 3px 9px;
-  border-radius: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .avail-ready_today {
-  background: #eaf5ed;
-  color: #195e2d;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .avail-made_to_order {
-  background: #fdf3dc;
-  color: #7c5210;
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .avail-seasonal {
-  background: #fbe8ea;
-  color: #7a1c24;
+  background: #ffe4e6;
+  color: #9f1239;
 }
 
 .photo-count-badge {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgba(36, 22, 20, 0.82);
-  color: var(--ivory);
-  padding: 3px 8px;
-  border-radius: 4px;
+  background: rgba(43, 20, 26, 0.78);
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
 }
 
 .card-title {
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   line-height: 1.25;
 }
 
@@ -533,7 +611,7 @@ button, input, select, textarea {
   align-items: baseline;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(184, 138, 56, 0.25);
+  border-top: 1px solid rgba(249, 115, 22, 0.22);
 }
 
 .stat-label {
@@ -576,9 +654,9 @@ button, input, select, textarea {
 .page-num-btn {
   min-width: 34px;
   height: 34px;
-  border-radius: 6px;
-  border: 1px solid var(--gold-hairline);
-  background: #ffffff;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--ink);
   font-weight: 600;
   font-size: 0.86rem;
@@ -587,27 +665,49 @@ button, input, select, textarea {
 }
 
 .page-num-btn:hover {
-  border-color: var(--crimson);
-  color: var(--crimson);
+  border-color: var(--rose);
+  color: var(--rose);
 }
 
 .page-num-btn.active {
-  background: var(--crimson);
-  color: var(--ivory);
-  border-color: var(--crimson);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  border-color: transparent;
 }
 
 /* Standard Album Section (FAQ, Contact, Owner) */
 .album-section {
   margin: 26px auto;
-  background: linear-gradient(180deg, #fdfaf2 0%, #f9f2e3 100%);
-  border: 1.5px solid var(--gold-solid);
-  outline: 1px solid rgba(184, 138, 56, 0.35);
-  outline-offset: -9px;
-  border-radius: 14px;
+  background: var(--ivory-frost);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 24px;
   padding: clamp(20px, 3vw, 38px);
   box-shadow: var(--shadow-album);
   position: relative;
+  overflow: hidden;
+}
+
+.album-section::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 60deg at 50% 50%,
+    rgba(216, 27, 96, 0.1),
+    rgba(249, 115, 22, 0.12),
+    rgba(250, 204, 21, 0.14),
+    rgba(216, 27, 96, 0.1)
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.album-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
@@ -617,7 +717,7 @@ button, input, select, textarea {
 
 .section-title {
   font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   font-weight: 700;
   margin-bottom: 6px;
 }
@@ -635,13 +735,13 @@ button, input, select, textarea {
   gap: 12px;
   margin: 10px auto 0;
   width: min(240px, 65%);
-  color: var(--gold-solid);
+  color: var(--marigold-orange);
 }
 
 .royal-divider-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-solid), transparent);
+  background: linear-gradient(90deg, transparent, var(--marigold-orange), transparent);
 }
 
 /* Buttons */
@@ -650,13 +750,13 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 15px;
-  border-radius: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
@@ -668,41 +768,40 @@ button, input, select, textarea {
 }
 
 .btn-royal {
-  background: var(--crimson);
-  color: var(--ivory);
-  border-color: var(--crimson-deep);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(216, 27, 96, 0.25);
 }
 
 .btn-royal:hover {
-  background: var(--crimson-deep);
+  box-shadow: 0 10px 22px rgba(216, 27, 96, 0.35);
 }
 
 .btn-gold {
-  background: var(--silk);
+  background: linear-gradient(135deg, #fde68a, #fdba74);
   color: var(--ink);
-  border-color: var(--gold-hairline);
+  border-color: rgba(249, 115, 22, 0.25);
 }
 
 .btn-gold:hover {
-  background: #ebd8b4;
-  border-color: var(--gold-solid);
+  background: linear-gradient(135deg, #fcd34d, #fb923c);
 }
 
 .btn-outline {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
-  border-color: var(--gold-hairline);
+  border-color: rgba(249, 115, 22, 0.28);
 }
 
 .btn-outline:hover {
-  border-color: var(--crimson);
-  color: var(--crimson);
+  border-color: var(--rose);
+  color: var(--rose-deep);
 }
 
 .btn-outline.selected {
-  background: var(--crimson);
-  color: var(--ivory);
-  border-color: var(--crimson);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .btn-whatsapp {
@@ -725,24 +824,28 @@ button, input, select, textarea {
   bottom: 14px;
   z-index: 35;
   margin: 22px auto 0;
-  background: var(--crimson-deep);
-  color: var(--ivory);
-  border: 1px solid var(--gold-solid);
-  border-radius: 10px;
+  background: rgba(43, 20, 26, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  border-radius: 18px;
   padding: 12px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 14px 32px rgba(36, 10, 10, 0.35);
+  box-shadow: 0 14px 32px rgba(43, 20, 26, 0.35);
 }
 
-/* Editorial Modals */
+/* Frosted Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(28, 12, 12, 0.76);
+  background: rgba(43, 14, 24, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 60;
   display: grid;
   place-items: center;
@@ -750,27 +853,29 @@ button, input, select, textarea {
 }
 
 .modal-card {
-  background: var(--ivory);
-  border: 1.5px solid var(--gold-solid);
-  border-radius: 12px;
+  background: var(--ivory-solid);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
   width: min(740px, 96vw);
   max-height: 92vh;
   overflow-y: auto;
   padding: clamp(18px, 3vw, 28px);
-  box-shadow: 0 24px 54px rgba(20, 6, 6, 0.45);
+  box-shadow: 0 24px 54px rgba(43, 14, 24, 0.42);
   position: relative;
   animation: modalReveal 0.28s ease both;
 }
 
 .modal-stage-card {
   width: min(1020px, 96vw);
-  background: var(--ivory);
-  border: 1.5px solid var(--gold-solid);
-  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 247, 238, 0.96), rgba(255, 239, 224, 0.96));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
   max-height: 92vh;
   overflow-y: auto;
   padding: clamp(16px, 2.5vw, 28px);
-  box-shadow: 0 28px 64px rgba(20, 6, 6, 0.5);
+  box-shadow: 0 28px 64px rgba(43, 14, 24, 0.45);
   color: var(--ink);
   animation: modalReveal 0.28s ease both;
 }
@@ -783,9 +888,9 @@ button, input, select, textarea {
 }
 
 .stage-side-panel {
-  background: var(--silk);
-  border: 1px solid var(--gold-hairline);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(249, 115, 22, 0.22);
+  border-radius: 18px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -795,8 +900,8 @@ button, input, select, textarea {
 .stage-center-card {
   background: #ffffff;
   color: var(--ink);
-  border: 1px solid var(--gold-hairline);
-  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
   padding: 18px;
   text-align: center;
   position: relative;
@@ -806,8 +911,8 @@ button, input, select, textarea {
 .stage-photo-box {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: var(--silk);
-  border-radius: 8px;
+  background: rgba(255, 245, 232, 0.7);
+  border-radius: 14px;
   overflow: hidden;
   cursor: zoom-in;
   margin: 12px 0;
@@ -833,7 +938,7 @@ button, input, select, textarea {
   border-radius: 50%;
   background: #ffffff;
   color: var(--ink);
-  border: 1px solid var(--gold-hairline);
+  border: 1px solid rgba(249, 115, 22, 0.25);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -843,9 +948,9 @@ button, input, select, textarea {
 .related-mini-card {
   background: #ffffff;
   color: var(--ink);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 8px;
-  border: 1px solid var(--gold-hairline);
+  border: 1px solid rgba(249, 115, 22, 0.22);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -855,7 +960,7 @@ button, input, select, textarea {
 }
 
 .related-mini-card:hover {
-  border-color: var(--crimson);
+  border-color: var(--rose);
   transform: translateY(-2px);
 }
 
@@ -865,8 +970,8 @@ button, input, select, textarea {
   right: 14px;
   width: 36px;
   height: 36px;
-  border-radius: 6px;
-  border: 1px solid var(--gold-hairline);
+  border-radius: 50%;
+  border: 1px solid rgba(249, 115, 22, 0.28);
   background: #ffffff;
   color: var(--ink);
   cursor: pointer;
@@ -883,10 +988,11 @@ button, input, select, textarea {
 }
 
 .faq-item {
-  background: #ffffff;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 4px 14px rgba(157, 23, 77, 0.06);
 }
 
 .faq-question {
@@ -897,7 +1003,7 @@ button, input, select, textarea {
   padding: 15px 18px;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -908,7 +1014,7 @@ button, input, select, textarea {
 .faq-answer {
   padding: 12px 18px 16px;
   color: var(--ink-muted);
-  border-top: 1px solid rgba(184, 138, 56, 0.25);
+  border-top: 1px solid rgba(249, 115, 22, 0.2);
 }
 
 /* Contact Footer */
@@ -919,14 +1025,15 @@ button, input, select, textarea {
 }
 
 .contact-box {
-  background: #ffffff;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
   padding: 18px;
+  box-shadow: 0 6px 18px rgba(157, 23, 77, 0.08);
 }
 
 .contact-box h3 {
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
   margin-bottom: 10px;
   font-size: 1.25rem;
 }
@@ -942,11 +1049,11 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
-  border-radius: 6px;
-  background: var(--silk);
-  border: 1px solid var(--gold-hairline);
-  color: var(--crimson-deep);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 243, 226, 0.9);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: var(--rose-deep);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.86rem;
@@ -954,8 +1061,8 @@ button, input, select, textarea {
 }
 
 .social-chip:hover {
-  background: #ebd8b4;
-  border-color: var(--gold-solid);
+  background: linear-gradient(135deg, #fde68a, #fdba74);
+  border-color: transparent;
 }
 
 /* Owner Forms */
@@ -974,7 +1081,7 @@ button, input, select, textarea {
 .form-field label {
   font-weight: 600;
   font-size: 0.86rem;
-  color: var(--crimson-deep);
+  color: var(--rose-deep);
 }
 
 .form-field input,
@@ -983,9 +1090,9 @@ button, input, select, textarea {
   width: 100%;
   min-width: 0;
   padding: 9px 12px;
-  border-radius: 7px;
-  border: 1px solid var(--gold-hairline);
-  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--ink);
   font-size: 0.94rem;
 }
@@ -999,10 +1106,10 @@ button, input, select, textarea {
   grid-template-columns: 1.2fr 1.2fr 1fr auto;
   gap: 8px;
   align-items: end;
-  background: var(--silk);
+  background: rgba(255, 245, 232, 0.8);
   padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--gold-hairline);
+  border-radius: 14px;
+  border: 1px solid rgba(249, 115, 22, 0.25);
 }
 
 .toast-banner {
@@ -1010,19 +1117,19 @@ button, input, select, textarea {
   top: 78px;
   right: 18px;
   z-index: 80;
-  background: var(--crimson-deep);
-  color: var(--ivory);
-  border: 1px solid var(--gold-solid);
+  background: linear-gradient(135deg, var(--rose), var(--marigold-orange));
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 999px;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(136, 19, 55, 0.3);
 }
 
 .fullscreen-lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(20, 10, 10, 0.95);
+  background: rgba(28, 10, 18, 0.94);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -1036,8 +1143,8 @@ button, input, select, textarea {
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 6px;
-  border: 1px solid var(--gold-solid);
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
 }
 
 .lightbox-close {
@@ -1047,9 +1154,9 @@ button, input, select, textarea {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--gold-solid);
-  background: var(--crimson-deep);
-  color: var(--ivory);
+  border: 1.5px solid #ffffff;
+  background: var(--rose-deep);
+  color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -1063,9 +1170,9 @@ button, input, select, textarea {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--gold-solid);
-  background: var(--crimson-deep);
-  color: var(--ivory);
+  border: 1.5px solid #ffffff;
+  background: var(--rose-deep);
+  color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -1136,10 +1243,11 @@ button, input, select, textarea {
   }
   .royal-board {
     padding: 14px;
-    border-radius: 10px;
+    border-radius: 18px;
   }
   .hero-spread {
     padding: 12px;
+    border-radius: 18px;
   }
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1148,9 +1256,11 @@ button, input, select, textarea {
   .product-card {
     padding: 10px;
     gap: 7px;
+    border-radius: 16px;
   }
   .card-img-wrap {
     max-height: 125px;
+    border-radius: 12px;
   }
   .corner-icon-btn {
     width: 28px;
