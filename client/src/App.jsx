@@ -146,6 +146,7 @@ export default function App() {
               products={products}
               settings={settings}
               lang={lang}
+              t={t}
               onRefresh={loadAll}
               onNotify={notify}
             />

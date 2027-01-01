@@ -9,7 +9,7 @@ import {
   deleteProduct,
   updateShopSettings
 } from '../services/api';
-import { pickLocalized } from '../i18n/translations';
+import { pickLocalized, translations } from '../i18n/translations';
 
 const EMPTY_FORM = {
   category_id: 'har',
@@ -48,7 +48,8 @@ async function buildTrilingualField(text, sourceLang, prefix) {
   return Object.fromEntries(entries);
 }
 
-export default function OwnerPage({ categories, products, settings, lang = 'en', onRefresh, onNotify }) {
+export default function OwnerPage({ categories, products, settings, lang = 'en', t = translations.en, onRefresh, onNotify }) {
+  const ot = t.owner || translations.en.owner;
   const [pin, setPin] = useState(() => sessionStorage.getItem('jv_owner_pin') || '');
   const [pinInput, setPinInput] = useState('');
   const [unlocked, setUnlocked] = useState(false);
@@ -111,7 +112,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
       setUnlocked(true);
       setShopForm(settings);
     } catch {
-      setAuthError('Incorrect passcode.');
+      setAuthError(ot.wrongPasscode);
     }
   };
 
@@ -120,7 +121,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
     setPin('');
     setPinInput('');
     setUnlocked(false);
-    onNotify('Owner Portal locked.');
+    onNotify(ot.lockedToast);
   };
 
   const handleUpload = async (e) => {
@@ -130,7 +131,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
     try {
       const { urls } = await uploadProductImages(pin, files);
       setForm((prev) => ({ ...prev, images: [...prev.images, ...urls] }));
-      onNotify('Photos uploaded!');
+      onNotify(ot.photosUploaded);
     } catch (err) {
       onNotify(err.message);
     } finally {
@@ -162,10 +163,10 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
 
       if (editingId) {
         await updateProduct(pin, editingId, payload);
-        onNotify('Product updated in all 3 languages!');
+        onNotify(ot.productUpdated);
       } else {
         await createProduct(pin, payload);
-        onNotify('New product added in all 3 languages!');
+        onNotify(ot.productAdded);
       }
       setEditingId(null);
       setForm(EMPTY_FORM);
@@ -194,10 +195,10 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this product from the album?')) return;
+    if (!window.confirm(ot.confirmDelete)) return;
     try {
       await deleteProduct(pin, id);
-      onNotify('Product deleted');
+      onNotify(ot.productDeleted);
       await onRefresh();
     } catch (err) {
       onNotify(err.message);
@@ -255,7 +256,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
         ...addrAll,
         whatsapp_contacts: contactsAll
       });
-      onNotify('Shop contact details saved in all 3 languages!');
+      onNotify(ot.contactsSaved);
       await onRefresh();
     } catch (err) {
       onNotify(err.message);
@@ -282,15 +283,15 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
         <section className="album-section" style={{ textAlign: 'center' }}>
           <Lock size={38} color="var(--crimson)" style={{ margin: '0 auto 10px' }} />
           <h1 className="section-title" style={{ fontSize: '1.6rem' }}>
-            Owner Portal
+            {ot.portalTitle}
           </h1>
           <p className="section-subtitle" style={{ marginBottom: 18 }}>
-            Enter your passcode to add, edit, or delete products from any device.
+            {ot.portalSub}
           </p>
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <input
               type="password"
-              placeholder="Enter Owner Passcode"
+              placeholder={ot.passcodePlaceholder}
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               style={{
@@ -305,7 +306,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
             />
             {authError && <div style={{ color: 'var(--crimson)', fontWeight: 700 }}>{authError}</div>}
             <button type="submit" className="btn btn-royal">
-              Unlock Owner Portal
+              {ot.unlockBtn}
             </button>
           </form>
         </section>
@@ -318,27 +319,27 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
 
   return (
     <main className="container">
-      {/* Add / Edit Product Form (Single Active Language + Auto-Translate) */}
+      {/* Add / Edit Product Form */}
       <section className="album-section">
         <div className="section-header" style={{ textAlign: 'left', marginBottom: 18, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
           <div>
             <h1 className="section-title" style={{ fontSize: '1.65rem' }}>
-              {editingId ? 'Edit Product' : 'Add New Product'}
+              {editingId ? ot.editTitle : ot.addTitle}
             </h1>
             <p className="section-subtitle">
-              Entering in <strong>{langName}</strong> (switch language in the top bar). Automatically translates to all 3 languages on Save.
+              {ot.enteringIn} <strong>{langName}</strong>. {ot.autoTranslateHint}
             </p>
           </div>
           <button type="button" className="btn btn-outline" onClick={handleLogout}>
             <LogOut size={16} />
-            Lock Portal
+            {ot.lockBtn}
           </button>
         </div>
 
         <form onSubmit={handleSubmitProduct} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="form-grid">
             <div className="form-field">
-              <label>Category</label>
+              <label>{ot.categoryLabel}</label>
               <select
                 value={form.category_id}
                 onChange={(e) => setForm({ ...form, category_id: e.target.value })}
@@ -352,19 +353,19 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
             </div>
 
             <div className="form-field">
-              <label>Availability Badge</label>
+              <label>{ot.availabilityLabel}</label>
               <select
                 value={form.availability}
                 onChange={(e) => setForm({ ...form, availability: e.target.value })}
               >
-                <option value="ready_today">Ready Today</option>
-                <option value="made_to_order">Made to Order</option>
-                <option value="seasonal">Seasonal</option>
+                <option value="ready_today">{t.ready_today}</option>
+                <option value="made_to_order">{t.made_to_order}</option>
+                <option value="seasonal">{t.seasonal}</option>
               </select>
             </div>
 
             <div className="form-field">
-              <label>Min Price (₹)</label>
+              <label>{ot.minPriceLabel}</label>
               <input
                 type="number"
                 value={form.price_min}
@@ -374,7 +375,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
             </div>
 
             <div className="form-field">
-              <label>Max Price (₹)</label>
+              <label>{ot.maxPriceLabel}</label>
               <input
                 type="number"
                 value={form.price_max}
@@ -386,7 +387,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
 
           <div className="form-grid">
             <div className="form-field">
-              <label>Product Name ({langName}) *</label>
+              <label>{ot.productNameLabel} ({langName}) *</label>
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -394,7 +395,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               />
             </div>
             <div className="form-field">
-              <label>Making Time ({langName})</label>
+              <label>{ot.makingTimeLabel} ({langName})</label>
               <input
                 value={form.making_time}
                 onChange={(e) => setForm({ ...form, making_time: e.target.value })}
@@ -403,7 +404,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
           </div>
 
           <div className="form-field">
-            <label>Description ({langName})</label>
+            <label>{ot.descriptionLabel} ({langName})</label>
             <textarea
               rows={2}
               value={form.description}
@@ -414,7 +415,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
             <label className="btn btn-gold" style={{ cursor: 'pointer' }}>
               <Upload size={16} />
-              {uploading ? 'Uploading...' : 'Upload Product Photos'}
+              {uploading ? ot.uploading : ot.uploadPhotos}
               <input type="file" multiple accept="image/*" hidden onChange={handleUpload} />
             </label>
 
@@ -424,7 +425,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                 checked={form.is_featured}
                 onChange={(e) => setForm({ ...form, is_featured: e.target.checked })}
               />
-              Show in Top Hero Carousel (Most Sold)
+              {ot.featuredLabel}
             </label>
           </div>
 
@@ -472,7 +473,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
           <div style={{ display: 'flex', gap: 10 }}>
             <button type="submit" className="btn btn-royal" disabled={saving}>
               <Plus size={17} />
-              {saving ? 'Saving & Translating...' : editingId ? 'Update Product' : 'Add Product to Album'}
+              {saving ? ot.saving : editingId ? ot.updateBtn : ot.addBtn}
             </button>
             {editingId && (
               <button
@@ -483,18 +484,18 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                   setForm(EMPTY_FORM);
                 }}
               >
-                Cancel Edit
+                {ot.cancelEdit}
               </button>
             )}
           </div>
         </form>
       </section>
 
-      {/* Manage Existing Products with Search, Category Filter & Pagination */}
+      {/* Manage Existing Products */}
       <section className="album-section">
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
           <h2 className="section-title" style={{ textAlign: 'left', fontSize: '1.5rem' }}>
-            Manage Products ({filteredProducts.length} of {products.length})
+            {ot.manageTitle} ({filteredProducts.length} {ot.ofLabel} {products.length})
           </h2>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
@@ -502,7 +503,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               <Search size={16} style={{ position: 'absolute', left: 10, top: 11, color: 'var(--ink-muted)' }} />
               <input
                 type="text"
-                placeholder="Search by name or #..."
+                placeholder={ot.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -531,7 +532,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                 fontWeight: 600
               }}
             >
-              <option value="all">All Categories ({products.length})</option>
+              <option value="all">{ot.allCategories} ({products.length})</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   {pickLocalized(c, 'name', lang)} ({products.filter((p) => p.category_id === c.id).length})
@@ -578,11 +579,11 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               <div style={{ display: 'flex', gap: 8 }}>
                 <button type="button" className="btn btn-gold" onClick={() => handleEditClick(p)}>
                   <Pencil size={15} />
-                  Edit
+                  {ot.editBtn}
                 </button>
                 <button type="button" className="btn btn-outline" onClick={() => handleDelete(p.id)}>
                   <Trash2 size={15} />
-                  Delete
+                  {ot.deleteBtn}
                 </button>
               </div>
             </div>
@@ -598,10 +599,10 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
               <ChevronLeft size={16} />
-              Prev
+              {ot.prevBtn}
             </button>
             <span style={{ fontWeight: 700 }}>
-              Page {safePage} of {totalPages}
+              {ot.pageLabel} {safePage} / {totalPages}
             </span>
             <button
               type="button"
@@ -609,20 +610,20 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >
-              Next
+              {ot.nextBtn}
               <ChevronRight size={16} />
             </button>
           </div>
         )}
       </section>
 
-      {/* In-Shop QR Code & Flexible Shop Settings */}
+      {/* In-Shop QR Code & Shop Settings */}
       <section className="album-section" style={{ marginBottom: 36 }}>
         <div className="contact-grid">
           <div className="contact-box" style={{ textAlign: 'center' }}>
-            <h3>In-Shop Customer QR Code</h3>
+            <h3>{ot.qrTitle}</h3>
             <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-              Print and place this at your shop counter so customers can scan and view the Royal Album on their phone.
+              {ot.qrSub}
             </p>
             <div style={{ background: '#fff', display: 'inline-block', padding: 14, borderRadius: 8, border: '1px solid var(--gold-hairline)', marginBottom: 12 }}>
               <QRCodeSVG id="shop-qr-svg" value={albumUrl} size={170} fgColor="#4c1014" />
@@ -630,25 +631,25 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
             <div>
               <button type="button" className="btn btn-royal" onClick={downloadQr}>
                 <Download size={16} />
-                Download QR Code
+                {ot.downloadQr}
               </button>
             </div>
           </div>
 
           {shopForm && (
             <form onSubmit={handleSaveShopSettings} className="contact-box owner-settings-form">
-              <h3>Shop Address, Email, Socials &amp; Phone / WhatsApp Contacts</h3>
+              <h3>{ot.settingsTitle}</h3>
               <div className="form-grid" style={{ marginBottom: 16 }}>
                 <div className="form-field">
-                  <label>Shop Address ({langName})</label>
+                  <label>{ot.addressLabel} ({langName})</label>
                   <input
-                    placeholder="Enter your shop address"
+                    placeholder={ot.addressPlaceholder}
                     value={shopForm[`address_${lang}`] || shopForm.address_en || ''}
                     onChange={(e) => setShopForm({ ...shopForm, [`address_${lang}`]: e.target.value })}
                   />
                 </div>
                 <div className="form-field">
-                  <label>Email</label>
+                  <label>{ot.emailLabel}</label>
                   <input
                     placeholder="yourshop@example.com"
                     value={shopForm.email || ''}
@@ -656,7 +657,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                   />
                 </div>
                 <div className="form-field">
-                  <label>Google Maps Link</label>
+                  <label>{ot.mapsLabel}</label>
                   <input
                     placeholder="https://maps.google.com/?q=..."
                     value={shopForm.map_url || ''}
@@ -667,7 +668,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
 
               <div className="form-grid" style={{ marginBottom: 16 }}>
                 <div className="form-field">
-                  <label>Instagram URL</label>
+                  <label>{ot.instagramLabel}</label>
                   <input
                     placeholder="https://instagram.com/yourpage"
                     value={shopForm.socials?.instagram || ''}
@@ -680,7 +681,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                   />
                 </div>
                 <div className="form-field">
-                  <label>Facebook URL</label>
+                  <label>{ot.facebookLabel}</label>
                   <input
                     placeholder="https://facebook.com/yourpage"
                     value={shopForm.socials?.facebook || ''}
@@ -693,7 +694,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                   />
                 </div>
                 <div className="form-field">
-                  <label>YouTube URL</label>
+                  <label>{ot.youtubeLabel}</label>
                   <input
                     placeholder="https://youtube.com/@yourchannel"
                     value={shopForm.socials?.youtube || ''}
@@ -708,10 +709,10 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                <strong style={{ color: 'var(--crimson-deep)' }}>Phone &amp; WhatsApp Numbers</strong>
+                <strong style={{ color: 'var(--crimson-deep)' }}>{ot.phonesHeading}</strong>
                 <button type="button" className="btn btn-gold" onClick={addContactRow}>
                   <Plus size={15} />
-                  Add Number
+                  {ot.addNumberBtn}
                 </button>
               </div>
 
@@ -719,15 +720,15 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                 {(shopForm.whatsapp_contacts || []).map((c, idx) => (
                   <div key={idx} className="owner-contact-row">
                     <div className="form-field">
-                      <label>Name / Label ({langName})</label>
+                      <label>{ot.contactNameLabel} ({langName})</label>
                       <input
-                        placeholder="e.g. Main Counter / Owner"
+                        placeholder={ot.contactNamePlaceholder}
                         value={c[`label_${lang}`] ?? c.label_en ?? ''}
                         onChange={(e) => updateContactField(idx, 'label_active', e.target.value)}
                       />
                     </div>
                     <div className="form-field">
-                      <label>Phone Number</label>
+                      <label>{ot.phoneLabel}</label>
                       <input
                         placeholder="e.g. 919876543210"
                         value={c.phone || ''}
@@ -735,21 +736,21 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                       />
                     </div>
                     <div className="form-field">
-                      <label>Type</label>
+                      <label>{ot.typeLabel}</label>
                       <select
                         value={c.type || 'both'}
                         onChange={(e) => updateContactField(idx, 'type', e.target.value)}
                       >
-                        <option value="both">WhatsApp &amp; Call</option>
-                        <option value="whatsapp">WhatsApp Only</option>
-                        <option value="call">Normal Call Only</option>
+                        <option value="both">{ot.typeBoth}</option>
+                        <option value="whatsapp">{ot.typeWhatsapp}</option>
+                        <option value="call">{ot.typeCall}</option>
                       </select>
                     </div>
                     <button
                       type="button"
                       className="btn btn-outline btn-icon"
                       onClick={() => removeContactRow(idx)}
-                      aria-label="Remove contact"
+                      aria-label={ot.deleteBtn}
                     >
                       <Trash2 size={16} />
                     </button>
@@ -759,7 +760,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
 
               <button type="submit" className="btn btn-royal">
                 <Save size={16} />
-                Save Shop Contacts
+                {ot.saveContactsBtn}
               </button>
             </form>
           )}

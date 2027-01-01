@@ -91,17 +91,21 @@ export default function Header({ lang, setLang, t, savedCount, selectedCount, on
             </button>
           </div>
 
-          <button type="button" className="saved-pill" onClick={onOpenSelected}>
-            <CheckSquare size={16} color="#6e1b20" />
-            <span>{t.selectedBtn}</span>
-            <span className="saved-count">{selectedCount}</span>
-          </button>
+          {!isOwner && (
+            <>
+              <button type="button" className="saved-pill" onClick={onOpenSelected}>
+                <CheckSquare size={16} color="#6e1b20" />
+                <span>{t.selectedBtn}</span>
+                <span className="saved-count">{selectedCount}</span>
+              </button>
 
-          <button type="button" className="saved-pill" onClick={onOpenSaved}>
-            <Heart size={16} fill={savedCount > 0 ? '#6e1b20' : 'none'} color="#6e1b20" />
-            <span>{t.savedBtn}</span>
-            <span className="saved-count">{savedCount}</span>
-          </button>
+              <button type="button" className="saved-pill" onClick={onOpenSaved}>
+                <Heart size={16} fill={savedCount > 0 ? '#6e1b20' : 'none'} color="#6e1b20" />
+                <span>{t.savedBtn}</span>
+                <span className="saved-count">{savedCount}</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </header>
