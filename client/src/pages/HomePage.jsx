@@ -5,6 +5,7 @@ import HeroCarousel from '../components/HeroCarousel';
 import ProductCard from '../components/ProductCard';
 import ProductModal from '../components/ProductModal';
 import FaqSection from '../components/FaqSection';
+import HowItWorksSection from '../components/HowItWorksSection';
 import ContactFooter from '../components/ContactFooter';
 import { pickLocalized } from '../i18n/translations';
 
@@ -98,7 +99,8 @@ export default function HomePage({
   };
 
   return (
-    <main className="container">
+    <>
+      <main className="container">
       {/* Outer Framed Royal Board (References 1, 3, 4) */}
       <div className="royal-board">
         <HeroCarousel
@@ -260,10 +262,13 @@ export default function HomePage({
         </section>
       </div>
 
+      <HowItWorksSection t={t} />
       <FaqSection t={t} />
-      <ContactFooter settings={settings} lang={lang} t={t} />
+    </main>
 
-      <ProductModal
+    <ContactFooter settings={settings} lang={lang} t={t} />
+
+    <ProductModal
         product={modalProduct}
         relatedProducts={relatedProducts}
         lang={lang}
@@ -279,6 +284,6 @@ export default function HomePage({
           if (sharedProductId) navigate('/', { replace: true });
         }}
       />
-    </main>
+    </>
   );
 }

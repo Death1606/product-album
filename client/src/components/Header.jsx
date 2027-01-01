@@ -92,19 +92,29 @@ export default function Header({ lang, setLang, t, savedCount, selectedCount, on
           </div>
 
           {!isOwner && (
-            <>
-              <button type="button" className="saved-pill" onClick={onOpenSelected}>
-                <CheckSquare size={16} color="#d81b60" />
-                <span>{t.selectedBtn}</span>
-                <span className="saved-count">{selectedCount}</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <button
+                type="button"
+                className="icon-circle-btn"
+                onClick={onOpenSelected}
+                title={t.selectedBtn}
+                aria-label={t.selectedBtn}
+              >
+                <CheckSquare size={18} color="#d81b60" />
+                {selectedCount > 0 && <span className="icon-badge-dot">{selectedCount}</span>}
               </button>
 
-              <button type="button" className="saved-pill" onClick={onOpenSaved}>
-                <Heart size={16} fill={savedCount > 0 ? '#d81b60' : 'none'} color="#d81b60" />
-                <span>{t.savedBtn}</span>
-                <span className="saved-count">{savedCount}</span>
+              <button
+                type="button"
+                className="icon-circle-btn"
+                onClick={onOpenSaved}
+                title={t.savedBtn}
+                aria-label={t.savedBtn}
+              >
+                <Heart size={18} fill={savedCount > 0 ? '#d81b60' : 'none'} color="#d81b60" />
+                {savedCount > 0 && <span className="icon-badge-dot">{savedCount}</span>}
               </button>
-            </>
+            </div>
           )}
         </div>
       </div>

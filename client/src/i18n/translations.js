@@ -109,6 +109,21 @@ export const translations = {
     clearSaved: 'Clear All',
     galleryHeading: 'Royal Floral Gallery',
     gallerySubheading: 'Tap any photo to view full-screen details, price range, and making time',
+    howItWorksTitle: 'From this album to your mandap',
+    howItWorksSteps: [
+      {
+        title: 'Choose your designs',
+        desc: 'Browse the album and tap Select on everything you like. Prices and making times are shown on each one.'
+      },
+      {
+        title: 'Send them on WhatsApp',
+        desc: 'Add your event date and area, then send the list to the shop in one message.'
+      },
+      {
+        title: 'Confirm with the shop',
+        desc: 'Agree the final price and timing on WhatsApp or at our counter. No online payment.'
+      }
+    ],
     faqHeading: 'Frequently Asked Questions',
     faqSubheading: 'Helpful information before you visit our shop or message us on WhatsApp',
     contactHeading: 'Visit or Contact Jay Velnath Full Ghar',
@@ -246,6 +261,21 @@ export const translations = {
     clearSaved: 'सब हटाएं',
     galleryHeading: 'शाही पुष्प गैलरी',
     gallerySubheading: 'पूरा फ़ोटो, कीमत और बनने का समय देखने के लिए किसी भी कार्ड पर टैप करें',
+    howItWorksTitle: 'इस एल्बम से आपके मंडप तक',
+    howItWorksSteps: [
+      {
+        title: 'अपने डिज़ाइन चुनें',
+        desc: 'एल्बम देखें और जो भी पसंद आए उस पर "चुनें" दबाएं। हर डिज़ाइन पर कीमत और बनने का समय लिखा है।'
+      },
+      {
+        title: 'व्हाट्सएप पर भेजें',
+        desc: 'अपने समारोह की तारीख और स्थान जोड़ें, फिर पूरी सूची एक ही मैसेज में दुकान पर भेजें।'
+      },
+      {
+        title: 'दुकान से पक्का करें',
+        desc: 'व्हाट्सएप या हमारे काउंटर पर अंतिम कीमत और समय तय करें। कोई ऑनलाइन पेमेंट नहीं।'
+      }
+    ],
     faqHeading: 'अक्सर पूछे जाने वाले प्रश्न',
     faqSubheading: 'दुकान पर आने या व्हाट्सएप पर संपर्क करने से पहले आवश्यक जानकारी',
     contactHeading: 'जय वेलनाथ फूल घर — पता और संपर्क',
@@ -383,6 +413,21 @@ export const translations = {
     clearSaved: 'બધું સાફ કરો',
     galleryHeading: 'શાહી ફૂલ ગેલેરી',
     gallerySubheading: 'સંપૂર્ણ ફોટો, કિંમત અને બનાવવાનો સમય જોવા કોઈપણ કાર્ડ પર ટૅપ કરો',
+    howItWorksTitle: 'આ આલ્બમથી તમારા મંડપ સુધી',
+    howItWorksSteps: [
+      {
+        title: 'તમારી ડિઝાઇન પસંદ કરો',
+        desc: 'આલ્બમ જુઓ અને તમને ગમે તે બધી ડિઝાઇન પર "પસંદ કરો" દબાવો. દરેક પર કિંમત અને બનાવવાનો સમય લખેલો છે.'
+      },
+      {
+        title: 'વોટ્સએપ પર મોકલો',
+        desc: 'તમારા પ્રસંગની તારીખ અને વિસ્તાર ઉમેરો, પછી એક જ મેસેજમાં આખી યાદી દુકાને મોકલો.'
+      },
+      {
+        title: 'દુકાનેથી નક્કી કરો',
+        desc: 'વોટ્સએપ પર અથવા અમારા કાઉન્ટર પર અંતિમ ભાવ અને સમય નક્કી કરો. કોઈ ઓનલાઈન પેમેન્ટ નહીં.'
+      }
+    ],
     faqHeading: 'વારંવાર પૂછાતા પ્રશ્નો',
     faqSubheading: 'દુકાનની મુલાકાત લેતાં કે વોટ્સએપ કરતાં પહેલાંની જરૂરી માહિતી',
     contactHeading: 'જય વેલનાથ ફુલ ઘર — સરનામું અને સંપર્ક',
