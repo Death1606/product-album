@@ -122,54 +122,57 @@ export default function HomePage({
               <p>{t.gallerySubheading}</p>
             </div>
 
-            <div style={{ position: 'relative', width: 'min(300px, 100%)' }}>
-              <Search size={15} style={{ position: 'absolute', left: 12, top: 12, color: 'var(--ink-muted)' }} />
-              <input
-                type="text"
-                placeholder={t.searchPlaceholder}
-                value={searchQuery}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <select
+                aria-label={t.allCategories}
+                value={activeCategory}
                 onChange={(e) => {
-                  setSearchQuery(e.target.value);
+                  setActiveCategory(e.target.value);
                   setPage(1);
                 }}
                 style={{
-                  width: '100%',
-                  padding: '8px 12px 8px 34px',
-                  borderRadius: 7,
-                  border: '1px solid var(--gold-hairline)',
-                  background: '#ffffff',
+                  padding: '8px 12px',
+                  borderRadius: 12,
+                  border: '1px solid rgba(249, 115, 22, 0.3)',
+                  background: 'rgba(255, 255, 255, 0.95)',
                   color: 'var(--ink)',
+                  fontWeight: 600,
                   fontSize: '0.9rem'
                 }}
-              />
-            </div>
-          </div>
-
-          <div className="category-bar">
-            <button
-              type="button"
-              className={`cat-btn ${activeCategory === 'all' ? 'active' : ''}`}
-              onClick={() => {
-                setActiveCategory('all');
-                setPage(1);
-              }}
-            >
-              {t.allCategories} ({products.length})
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`cat-btn ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  setPage(1);
-                }}
               >
-                {pickLocalized(cat, 'name', lang)} (
-                {products.filter((p) => p.category_id === cat.id).length})
-              </button>
-            ))}
+                <option value="all">
+                  {t.allCategories} ({products.length})
+                </option>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {pickLocalized(cat, 'name', lang)} (
+                    {products.filter((p) => p.category_id === cat.id).length})
+                  </option>
+                ))}
+              </select>
+
+              <div style={{ position: 'relative', width: 'min(260px, 100%)' }}>
+                <Search size={15} style={{ position: 'absolute', left: 12, top: 12, color: 'var(--ink-muted)' }} />
+                <input
+                  type="text"
+                  placeholder={t.searchPlaceholder}
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setPage(1);
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '8px 12px 8px 34px',
+                    borderRadius: 12,
+                    border: '1px solid rgba(249, 115, 22, 0.3)',
+                    background: 'rgba(255, 255, 255, 0.95)',
+                    color: 'var(--ink)',
+                    fontSize: '0.9rem'
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="product-grid">
