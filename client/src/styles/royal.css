@@ -1529,17 +1529,13 @@ button, input, select, textarea {
   }
   .nav-links {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .nav-links::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
   }
   .nav-link {
-    padding: 5px 9px;
-    font-size: 0.82rem;
+    padding: 4px 8px;
+    font-size: 0.78rem;
     white-space: nowrap;
   }
   .lang-btn {

@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Lamp</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --lamp-color: #ffcf87;
+      --lamp-color-rgb: 255, 207, 135;
+      --intensity: 0.85;
+      --spread: 0.7;
+      --ui-bg: rgba(16, 16, 18, 0.82);
+      --ui-border: rgba(255, 255, 255, 0.1);
+      --ui-text: #e8e8ec;
+      --ui-muted: #8a8a96;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: var(--ui-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Main dark room stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* High-output real-world screen illumination layers */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      background:
+        radial-gradient(
+          ellipse calc(48vw + 48vw * var(--spread)) calc(42vh + 42vh * var(--spread)) at 50% 56%,
+          rgba(255, 255, 255, calc(0.38 * var(--intensity))) 0%,
+          rgba(var(--lamp-color-rgb), calc(0.88 * var(--intensity))) 24%,
+          rgba(var(--lamp-color-rgb), calc(0.55 * var(--intensity))) 50%,
+          rgba(var(--lamp-color-rgb), calc(0.22 * var(--intensity))) 72%,
+          rgba(0, 0, 0, 0) 94%
+        ),
+        radial-gradient(
+          circle at 50% 34%,
+          rgba(255, 255, 255, calc(0.28 * var(--intensity))) 0%,
+          rgba(var(--lamp-color-rgb), calc(0.45 * var(--intensity))) 32%,
+          rgba(0, 0, 0, 0) 68%
+        );
+    }
+
+    .stage.is-on .ambient-glow {
+      opacity: 1;
+    }
+
+    /* Desk surface plane at the bottom */
+    .desk-surface {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36vh;
+      min-height: 180px;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(14, 14, 16, 0.35) 45%,
+        rgba(6, 6, 8, 0.7) 100%
+      );
+      transition: opacity 0.35s ease;
+    }
+
+    .desk-light-pool {
+      position: absolute;
+      left: 50%;
+      bottom: -6vh;
+      transform: translateX(-50%);
+      width: calc(70vw + 45vw * var(--spread));
+      height: calc(44vh + 22vh * var(--spread));
+      min-height: 240px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(
+        ellipse at 50% 45%,
+        rgba(255, 255, 255, calc(0.55 * var(--intensity))) 0%,
+        rgba(var(--lamp-color-rgb), calc(0.95 * var(--intensity))) 28%,
+        rgba(var(--lamp-color-rgb), calc(0.55 * var(--intensity))) 58%,
+        rgba(0, 0, 0, 0) 84%
+      );
+      filter: blur(22px);
+    }
+
+    .stage.is-on .desk-light-pool {
+      opacity: 1;
+    }
+
+    /* Lamp container */
+    .lamp-wrapper {
+      position: relative;
+      z-index: 10;
+      width: min(88vw, 540px);
+      height: min(78vh, 580px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 4vh;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lamp-style {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .lamp-style.active {
+      display: flex;
+    }
+
+    .lamp-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.95));
+    }
+
+    /* Volumetric light cone inside SVG */
+    .light-cone {
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .stage.is-on .light-cone {
+      opacity: var(--intensity);
+    }
+
+    .bulb-glow {
+      opacity: 0.08;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .stage.is-on .bulb-glow {
+      opacity: calc(0.35 + 0.65 * var(--intensity));
+    }
+
+    /* Physical Power Button built onto the lamp base */
+    .lamp-power-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, #27272c 0%, #141417 100%);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+      color: rgba(235, 235, 240, 0.72);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lamp-power-btn:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .lamp-power-btn:active {
+      transform: translateX(-50%) translateY(1px) scale(0.97);
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.9),
+        inset 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Tiny little light on the text of the button */
+    .btn-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4a2018;
+      box-shadow: 0 0 4px rgba(255, 90, 50, 0.35);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .stage:not(.is-on) .btn-led {
+      background: #ff5733;
+      opacity: 0.55;
+      box-shadow: 0 0 6px rgba(255, 87, 51, 0.55);
+    }
+
+    .stage.is-on .lamp-power-btn {
+      border-color: rgba(var(--lamp-color-rgb), 0.45);
+      color: #ffffff;
+      box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(var(--lamp-color-rgb), 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .stage.is-on .btn-led {
+      background: #6bff95;
+      opacity: 1;
+      box-shadow:
+        0 0 6px #6bff95,
+        0 0 12px rgba(107, 255, 149, 0.75);
+    }
+
+    /* Fine-tune button placement per lamp base */
+    .lamp-style[data-style="architect"] .lamp-power-btn {
+      bottom: 18px;
+      left: 39%;
+    }
+
+    .lamp-style[data-style="banker"] .lamp-power-btn {
+      bottom: 18px;
+      left: 50%;
+      background: linear-gradient(180deg, #3c2f1b 0%, #21190d 100%);
+      border-color: rgba(212, 175, 106, 0.3);
+    }
+
+    .lamp-style[data-style="minimal"] .lamp-power-btn {
+      bottom: 15px;
+      left: 63%;
+    }
+
+    .lamp-style[data-style="mushroom"] .lamp-power-btn {
+      bottom: 20px;
+      left: 50%;
+    }
+
+    /* Floating Control Panel */
+    .ui-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 50;
+      width: 296px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--ui-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ui-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+    }
+
+    body.ui-hidden .ui-panel {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .ui-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ui-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .ui-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ui-text);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ui-muted);
+      margin-bottom: 8px;
+    }
+
+    .section-value {
+      color: var(--ui-text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Style Selector Grid */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .style-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ui-text);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .style-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .style-btn.active {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    /* Color Swatches */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .custom-color-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: conic-gradient(#ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b);
+    }
+
+    .custom-color-wrap.active {
+      border-style: solid;
+      border-color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .custom-color-input {
+      position: absolute;
+      inset: -6px;
+      width: 150%;
+      height: 150%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Intensity Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #18181b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #18181b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .ui-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: var(--ui-muted);
+    }
+
+    .shortcut-hint {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Subtle Reveal UI Button when UI is hidden */
+    .show-ui-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 60;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(20, 20, 24, 0.55);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    body.ui-hidden .show-ui-btn {
+      pointer-events: auto;
+      opacity: 0.18;
+    }
+
+    body.ui-hidden .show-ui-btn:hover,
+    body.ui-hidden.pointer-active .show-ui-btn {
+      opacity: 0.9;
+      background: rgba(28, 28, 34, 0.85);
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .ui-panel {
+        top: auto;
+        bottom: 14px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+        padding: 14px;
+        gap: 12px;
+      }
+      .lamp-wrapper {
+        margin-bottom: 18vh;
+        height: min(62vh, 460px);
+      }
+      body.ui-hidden .lamp-wrapper {
+        margin-bottom: 6vh;
+        height: min(78vh, 560px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage is-on" id="stage">
+    <div class="ambient-glow"></div>
+    <div class="desk-surface"></div>
+    <div class="desk-light-pool"></div>
+
+    <div class="lamp-wrapper">
+      <!-- STYLE 1: ARCHITECT SWING-ARM LAMP -->
+      <div class="lamp-style active" data-style="architect">
+        <svg class="lamp-svg" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="archMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1c1d22"/>
+              <stop offset="40%" stop-color="#3c3f49"/>
+              <stop offset="100%" stop-color="#141519"/>
+            </linearGradient>
+            <linearGradient id="archShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#444752"/>
+              <stop offset="45%" stop-color="#25272e"/>
+              <stop offset="100%" stop-color="#111216"/>
+            </linearGradient>
+            <linearGradient id="archCone" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.72"/>
+              <stop offset="35%" stop-color="var(--lamp-color)" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="archBulb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="45%" stop-color="var(--lamp-color)" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Light Cone -->
+          <polygon class="light-cone" points="282,174 378,128 495,515 160,515" fill="url(#archCone)" />
+
+          <!-- Heavy Base -->
+          <ellipse cx="195" cy="492" rx="92" ry="18" fill="#0d0e11" stroke="#2c2e36" stroke-width="1.5"/>
+          <path d="M112,488 C112,466 278,466 278,488 L266,472 C256,458 134,458 124,472 Z" fill="url(#archMetal)"/>
+          <ellipse cx="195" cy="470" rx="68" ry="11" fill="#22242a" stroke="#3a3d46" stroke-width="1"/>
+
+          <!-- Base Pivot -->
+          <rect x="182" y="446" width="26" height="24" rx="4" fill="url(#archMetal)"/>
+          <circle cx="195" cy="444" r="9" fill="#353842" stroke="#111" stroke-width="2"/>
+
+          <!-- Lower Arm (Twin Bars + Spring) -->
+          <line x1="190" y1="444" x2="128" y2="275" stroke="#2a2c34" stroke-width="7" stroke-linecap="round"/>
+          <line x1="201" y1="444" x2="139" y2="275" stroke="#3d404b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="176" y1="418" x2="142" y2="322" stroke="#595d6b" stroke-width="2.5" stroke-dasharray="3 3"/>
+
+          <!-- Elbow Joint -->
+          <circle cx="133" cy="272" r="12" fill="#2e313a" stroke="#101114" stroke-width="2"/>
+          <circle cx="133" cy="272" r="5" fill="#6b7080"/>
+
+          <!-- Upper Arm -->
+          <line x1="133" y1="268" x2="295" y2="122" stroke="#2d3038" stroke-width="7" stroke-linecap="round"/>
+          <line x1="138" y1="274" x2="300" y2="128" stroke="#454954" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Shade Neck & Dome -->
+          <circle cx="298" cy="125" r="8" fill="#3d404a"/>
+          <path d="M292,120 L316,96 C324,88 338,94 334,106 L316,130 Z" fill="url(#archMetal)"/>
+          <!-- Conical Shade -->
+          <path d="M280,174 C266,144 282,102 318,96 C352,90 384,112 378,128 Z" fill="url(#archShade)" stroke="#4c505c" stroke-width="1"/>
+          <!-- Inner Reflector Rim -->
+          <ellipse cx="329" cy="151" rx="52" ry="18" transform="rotate(-25 329 151)" fill="#18191e" stroke="#444854" stroke-width="1.5"/>
+          <ellipse class="bulb-glow" cx="329" cy="151" rx="46" ry="14" transform="rotate(-25 329 151)" fill="url(#archBulb)"/>
+          <!-- Bulb -->
+          <circle class="bulb-glow" cx="326" cy="144" r="16" fill="url(#archBulb)"/>
+        </svg>
+        <button class="lamp-power-btn" type="button" aria-label="Toggle lamp power">
+          <span class="btn-led"></span>
+          <span class="btn-text">ON</span>
+        </button>
+      </div>
+
+      <!-- STYLE 2: CLASSIC BANKER'S LAMP -->
+      <div class="lamp-style" data-style="banker">
+        <svg class="lamp-svg" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5e4621"/>
+              <stop offset="32%" stop-color="#d4af6a"/>
+              <stop offset="65%" stop-color="#9e7b3e"/>
+              <stop offset="100%" stop-color="#473314"/>
+            </linearGradient>
+            <linearGradient id="bankerGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0b3b24"/>
+              <stop offset="55%" stop-color="#146b42"/>
+              <stop offset="100%" stop-color="#1da363"/>
+            </linearGradient>
+            <linearGradient id="bankerCone" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.65"/>
+              <stop offset="45%" stop-color="var(--lamp-color)" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="bankerGlassGlow" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.88"/>
+              <stop offset="65%" stop-color="#189458" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#072617" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Light Cone -->
+          <polygon class="light-cone" points="145,212 355,212 455,515 45,515" fill="url(#bankerCone)" />
+
+          <!-- Stepped Brass Base -->
+          <ellipse cx="250" cy="494" rx="108" ry="18" fill="#2b200d" stroke="#80622d" stroke-width="1.5"/>
+          <path d="M150,490 C150,466 350,466 350,490 L334,468 C320,452 180,452 166,468 Z" fill="url(#brassGrad)"/>
+          <ellipse cx="250" cy="466" rx="84" ry="12" fill="url(#brassGrad)" stroke="#d4af6a" stroke-width="0.8"/>
+
+          <!-- Curved Brass Stem -->
+          <path d="M250,464 L250,280 C250,220 250,185 250,175" stroke="url(#brassGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="250" cy="452" rx="22" ry="7" fill="url(#brassGrad)"/>
+          <ellipse cx="250" cy="360" rx="13" ry="6" fill="url(#brassGrad)"/>
+
+          <!-- Brass Yoke Arms -->
+          <path d="M250,192 C205,192 146,192 140,192" stroke="url(#brassGrad)" stroke-width="7" fill="none"/>
+          <path d="M250,192 C295,192 354,192 360,192" stroke="url(#brassGrad)" stroke-width="7" fill="none"/>
+
+          <!-- Banker's Glass Hood -->
+          <path d="M142,210 C138,144 176,128 250,128 C324,128 362,144 358,210 Z" fill="url(#bankerGlass)" stroke="#c7a059" stroke-width="2"/>
+          <!-- Translucent Inner Glow -->
+          <path class="bulb-glow" d="M148,206 C145,152 180,136 250,136 C320,136 355,152 352,206 Z" fill="url(#bankerGlassGlow)"/>
+          <!-- End Caps -->
+          <circle cx="140" cy="192" r="7" fill="url(#brassGrad)"/>
+          <circle cx="360" cy="192" r="7" fill="url(#brassGrad)"/>
+          <!-- Top Finial -->
+          <circle cx="250" cy="122" r="6" fill="url(#brassGrad)"/>
+        </svg>
+        <button class="lamp-power-btn" type="button" aria-label="Toggle lamp power">
+          <span class="btn-led"></span>
+          <span class="btn-text">ON</span>
+        </button>
+      </div>
+
+      <!-- STYLE 3: MINIMALIST STUDIO LED BAR -->
+      <div class="lamp-style" data-style="minimal">
+        <svg class="lamp-svg" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="minMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#141518"/>
+              <stop offset="50%" stop-color="#2f323b"/>
+              <stop offset="100%" stop-color="#101114"/>
+            </linearGradient>
+            <linearGradient id="minCone" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.72"/>
+              <stop offset="40%" stop-color="var(--lamp-color)" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="minLedStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Light Cone -->
+          <polygon class="light-cone" points="118,162 356,162 470,515 28,515" fill="url(#minCone)" />
+
+          <!-- Flat Anodized Base -->
+          <rect x="210" y="482" width="170" height="16" rx="8" fill="#16171c" stroke="#30333d" stroke-width="1.2"/>
+          <rect x="220" y="476" width="150" height="8" rx="4" fill="url(#minMetal)"/>
+
+          <!-- Slender Angled Stem -->
+          <line x1="335" y1="478" x2="365" y2="156" stroke="url(#minMetal)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Hinge -->
+          <circle cx="364" cy="154" r="8" fill="#2c2f38" stroke="#474b58" stroke-width="1.5"/>
+
+          <!-- Horizontal LED Light Bar -->
+          <rect x="110" y="144" width="262" height="14" rx="7" fill="url(#minMetal)" stroke="#444854" stroke-width="1"/>
+          <!-- Glowing Diffuser Strip -->
+          <rect class="bulb-glow" x="120" y="155" width="234" height="6" rx="3" fill="url(#minLedStrip)"/>
+        </svg>
+        <button class="lamp-power-btn" type="button" aria-label="Toggle lamp power">
+          <span class="btn-led"></span>
+          <span class="btn-text">ON</span>
+        </button>
+      </div>
+
+      <!-- STYLE 4: BAUHAUS MUSHROOM DOME LAMP -->
+      <div class="lamp-style" data-style="mushroom">
+        <svg class="lamp-svg" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mushChrome" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1e2026"/>
+              <stop offset="28%" stop-color="#606573"/>
+              <stop offset="52%" stop-color="#30333c"/>
+              <stop offset="80%" stop-color="#4e5260"/>
+              <stop offset="100%" stop-color="#16181d"/>
+            </linearGradient>
+            <radialGradient id="mushDome" cx="38%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#5a5f6e"/>
+              <stop offset="45%" stop-color="#282a32"/>
+              <stop offset="100%" stop-color="#101116"/>
+            </radialGradient>
+            <linearGradient id="mushCone" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="var(--lamp-color)" stop-opacity="0.65"/>
+              <stop offset="45%" stop-color="var(--lamp-color)" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="mushUnder" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+              <stop offset="55%" stop-color="var(--lamp-color)" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="var(--lamp-color)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Light Cone -->
+          <polygon class="light-cone" points="108,266 392,266 475,515 25,515" fill="url(#mushCone)" />
+
+          <!-- Tapered Column Base -->
+          <ellipse cx="250" cy="494" rx="92" ry="16" fill="#14151a" stroke="#3c404b" stroke-width="1.5"/>
+          <path d="M174,492 C188,430 218,370 222,260 L278,260 C282,370 312,430 326,492 Z" fill="url(#mushChrome)"/>
+
+          <!-- Glowing Underside Diffuser -->
+          <ellipse cx="250" cy="264" rx="142" ry="22" fill="#1c1e24" stroke="#454957" stroke-width="1.2"/>
+          <ellipse class="bulb-glow" cx="250" cy="266" rx="134" ry="16" fill="url(#mushUnder)"/>
+
+          <!-- Iconic Dome Shade -->
+          <path d="M104,264 C104,142 172,118 250,118 C328,118 396,142 396,264 Z" fill="url(#mushDome)" stroke="#4c5160" stroke-width="1.2"/>
+          <!-- Specular Highlight on Dome -->
+          <path d="M138,220 C142,165 182,138 228,134" stroke="rgba(255,255,255,0.16)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <button class="lamp-power-btn" type="button" aria-label="Toggle lamp power">
+          <span class="btn-led"></span>
+          <span class="btn-text">ON</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Control UI -->
+  <aside class="ui-panel" id="uiPanel" aria-label="Lamp controls">
+    <div class="ui-header">
+      <span class="ui-title">Study Lamp</span>
+      <div class="ui-actions">
+        <button class="icon-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen (F)">Fullscreen</button>
+        <button class="icon-btn" id="hideUiBtn" type="button" title="Hide UI (H)">Hide UI</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Lamp Style</span>
+      </div>
+      <div class="style-grid" id="styleGrid">
+        <button class="style-btn active" data-style="architect" type="button">Architect</button>
+        <button class="style-btn" data-style="banker" type="button">Banker's</button>
+        <button class="style-btn" data-style="minimal" type="button">Minimal LED</button>
+        <button class="style-btn" data-style="mushroom" type="button">Mushroom</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Light Color</span>
+        <span class="section-value" id="colorName">Warm Tungsten</span>
+      </div>
+      <div class="color-grid" id="colorGrid">
+        <button class="swatch active" data-color="#ffcf87" data-name="Warm Tungsten" style="background:#ffcf87;" type="button" title="Warm Tungsten (2700K)"></button>
+        <button class="swatch" data-color="#ffe6bd" data-name="Soft White" style="background:#ffe6bd;" type="button" title="Soft White (3200K)"></button>
+        <button class="swatch" data-color="#fff4e6" data-name="Daylight" style="background:#fff4e6;" type="button" title="Natural Daylight (4500K)"></button>
+        <button class="swatch" data-color="#eef5ff" data-name="Cool White" style="background:#eef5ff;" type="button" title="Cool White (6000K)"></button>
+        <button class="swatch" data-color="#ff9e44" data-name="Amber Night" style="background:#ff9e44;" type="button" title="Amber / Zero-Blue"></button>
+        <button class="swatch" data-color="#ff758f" data-name="Sunset Rose" style="background:#ff758f;" type="button" title="Sunset Rose"></button>
+        <button class="swatch" data-color="#7ae582" data-name="Calm Mint" style="background:#7ae582;" type="button" title="Calm Mint"></button>
+        <button class="swatch" data-color="#66d9ff" data-name="Ice Blue" style="background:#66d9ff;" type="button" title="Ice Blue"></button>
+        <button class="swatch" data-color="#b388ff" data-name="Lavender" style="background:#b388ff;" type="button" title="Lavender"></button>
+        <button class="swatch" data-color="#ff595e" data-name="Crimson" style="background:#ff595e;" type="button" title="Crimson"></button>
+        <button class="swatch" data-color="#ffd166" data-name="Golden Hour" style="background:#ffd166;" type="button" title="Golden Hour"></button>
+        <label class="custom-color-wrap" title="Custom Color">
+          <input class="custom-color-input" id="customColor" type="color" value="#ffcf87" />
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Intensity</span>
+        <span class="section-value" id="intensityVal">85%</span>
+      </div>
+      <div class="slider-wrap">
+        <input id="intensitySlider" type="range" min="5" max="100" value="85" />
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Room Throw / Spread</span>
+        <span class="section-value" id="spreadVal">70%</span>
+      </div>
+      <div class="slider-wrap">
+        <input id="spreadSlider" type="range" min="15" max="100" value="70" />
+      </div>
+    </div>
+
+    <div class="ui-footer">
+      <span class="shortcut-hint">Space: On/Off &bull; H: Hide UI &bull; F: Fullscreen</span>
+    </div>
+  </aside>
+
+  <!-- Subtle button to restore UI when hidden -->
+  <button class="show-ui-btn" id="showUiBtn" type="button">Show UI (H)</button>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("stage");
+      const root = document.documentElement;
+      const styleBtns = document.querySelectorAll(".style-btn");
+      const lampStyles = document.querySelectorAll(".lamp-style");
+      const powerBtns = document.querySelectorAll(".lamp-power-btn");
+      const swatches = document.querySelectorAll(".swatch");
+      const customColorInput = document.getElementById("customColor");
+      const customColorWrap = customColorInput.parentElement;
+      const colorNameEl = document.getElementById("colorName");
+      const intensitySlider = document.getElementById("intensitySlider");
+      const intensityVal = document.getElementById("intensityVal");
+      const spreadSlider = document.getElementById("spreadSlider");
+      const spreadVal = document.getElementById("spreadVal");
+      const hideUiBtn = document.getElementById("hideUiBtn");
+      const showUiBtn = document.getElementById("showUiBtn");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+      let isOn = true;
+      let pointerTimer = null;
+      let audioCtx = null;
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean, 16);
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
+      function playSwitchClick() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(isOn ? 180 : 140, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.035);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.045);
+        } catch (_) {
+          // Audio optional
+        }
+      }
+
+      function setPower(nextState) {
+        isOn = nextState;
+        stage.classList.toggle("is-on", isOn);
+        powerBtns.forEach((btn) => {
+          btn.querySelector(".btn-text").textContent = isOn ? "ON" : "OFF";
+        });
+        playSwitchClick();
+      }
+
+      function setStyle(styleName) {
+        styleBtns.forEach((b) => b.classList.toggle("active", b.dataset.style === styleName));
+        lampStyles.forEach((l) => l.classList.toggle("active", l.dataset.style === styleName));
+      }
+
+      function setColor(hex, name) {
+        root.style.setProperty("--lamp-color", hex);
+        root.style.setProperty("--lamp-color-rgb", hexToRgb(hex));
+        colorNameEl.textContent = name;
+      }
+
+      function setIntensity(val) {
+        const clamped = Math.max(5, Math.min(100, Number(val)));
+        root.style.setProperty("--intensity", (clamped / 100).toFixed(2));
+        intensityVal.textContent = `${clamped}%`;
+      }
+
+      function setSpread(val) {
+        const clamped = Math.max(15, Math.min(100, Number(val)));
+        root.style.setProperty("--spread", (clamped / 100).toFixed(2));
+        spreadVal.textContent = `${clamped}%`;
+      }
+
+      function toggleUi(hide) {
+        const shouldHide = typeof hide === "boolean" ? hide : !document.body.classList.contains("ui-hidden");
+        document.body.classList.toggle("ui-hidden", shouldHide);
+      }
+
+      // Power buttons directly on lamp designs
+      powerBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setPower(!isOn));
+      });
+
+      // Style selector
+      styleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setStyle(btn.dataset.style));
+      });
+
+      // Color swatches
+      swatches.forEach((swatch) => {
+        swatch.addEventListener("click", () => {
+          swatches.forEach((s) => s.classList.remove("active"));
+          customColorWrap.classList.remove("active");
+          swatch.classList.add("active");
+          setColor(swatch.dataset.color, swatch.dataset.name);
+          customColorInput.value = swatch.dataset.color;
+        });
+      });
+
+      // Custom color picker
+      customColorInput.addEventListener("input", (e) => {
+        swatches.forEach((s) => s.classList.remove("active"));
+        customColorWrap.classList.add("active");
+        setColor(e.target.value, e.target.value.toUpperCase());
+      });
+
+      // Intensity & Spread sliders
+      intensitySlider.addEventListener("input", (e) => {
+        setIntensity(e.target.value);
+      });
+
+      spreadSlider.addEventListener("input", (e) => {
+        setSpread(e.target.value);
+      });
+
+      // Hide / Show UI
+      hideUiBtn.addEventListener("click", () => toggleUi(true));
+      showUiBtn.addEventListener("click", () => toggleUi(false));
+
+      // Reveal Show UI button briefly on mouse move when hidden
+      window.addEventListener("mousemove", () => {
+        if (!document.body.classList.contains("ui-hidden")) return;
+        document.body.classList.add("pointer-active");
+        clearTimeout(pointerTimer);
+        pointerTimer = setTimeout(() => {
+          document.body.classList.remove("pointer-active");
+        }, 1600);
+      });
+
+      // Fullscreen
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setPower(!isOn);
+        } else if (e.key === "h" || e.key === "H") {
+          toggleUi();
+        } else if (e.key === "f" || e.key === "F") {
+          fullscreenBtn.click();
+        }
+      });
+
+      // Initialize
+      setIntensity(intensitySlider.value);
+      setSpread(spreadSlider.value);
+      setColor("#ffcf87", "Warm Tungsten");
+    })();
+  </script>
+</body>
+</html>

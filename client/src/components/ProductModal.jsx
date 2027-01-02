@@ -169,13 +169,18 @@ export default function ProductModal({
                   </>
                 )}
 
-                <span
+                <button
+                  type="button"
                   className="photo-count-badge"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, border: 'none', cursor: 'pointer' }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFullscreen(true);
+                  }}
                 >
                   <Maximize2 size={13} />
                   {t.fullScreen}
-                </span>
+                </button>
               </div>
 
               {images.length > 1 && (

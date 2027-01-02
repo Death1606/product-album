@@ -237,12 +237,12 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
   const handleSaveShopSettings = async (e) => {
     e.preventDefault();
     try {
-      const addrText = shopForm[`address_${lang}`] || shopForm.address_en || '';
+      const addrText = shopForm[`address_${lang}`] ?? shopForm.address_en ?? '';
       const addrAll = await buildTrilingualField(addrText, lang, 'address');
 
       const contactsAll = await Promise.all(
         (shopForm.whatsapp_contacts || []).map(async (c) => {
-          const baseLabel = c[`label_${lang}`] || c.label_en || '';
+          const baseLabel = c[`label_${lang}`] ?? c.label_en ?? '';
           const translatedLabels = await buildTrilingualField(baseLabel, lang, 'label');
           return {
             ...c,
@@ -644,7 +644,7 @@ export default function OwnerPage({ categories, products, settings, lang = 'en',
                   <label>{ot.addressLabel} ({langName})</label>
                   <input
                     placeholder={ot.addressPlaceholder}
-                    value={shopForm[`address_${lang}`] || shopForm.address_en || ''}
+                    value={shopForm[`address_${lang}`] ?? shopForm.address_en ?? ''}
                     onChange={(e) => setShopForm({ ...shopForm, [`address_${lang}`]: e.target.value })}
                   />
                 </div>

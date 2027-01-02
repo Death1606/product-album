@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import SavedDrawerModal from './components/SavedDrawerModal';
 import WhatsappModal from './components/WhatsappModal';
@@ -8,6 +8,16 @@ import OwnerPage from './pages/OwnerPage';
 import InfoPage from './pages/InfoPage';
 import { fetchCategories, fetchProducts, fetchSettings } from './services/api';
 import { translations } from './i18n/translations';
+
+function ScrollToTopOnRoute() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (pathname === '/info' || pathname === '/owner') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('jv_lang') || 'en');
@@ -89,6 +99,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTopOnRoute />
       <Header
         lang={lang}
         setLang={setLang}

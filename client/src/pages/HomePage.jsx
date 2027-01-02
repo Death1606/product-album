@@ -189,6 +189,29 @@ export default function HomePage({
             ))}
           </div>
 
+          {pagedProducts.length === 0 && (
+            <div className="contact-box" style={{ textAlign: 'center', marginTop: 12 }}>
+              <p style={{ margin: '0 0 12px', fontWeight: 600, color: 'var(--ink-muted)' }}>
+                {lang === 'hi'
+                  ? 'इस खोज से मेल खाने वाला कोई डिज़ाइन नहीं मिला।'
+                  : lang === 'gu'
+                    ? 'આ શોધ મુજબ કોઈ ડિઝાઇન મળી નથી.'
+                    : 'No designs matched your search.'}
+              </p>
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveCategory('all');
+                  setPage(1);
+                }}
+              >
+                {t.clearSaved}
+              </button>
+            </div>
+          )}
+
           {totalPages > 1 && (
             <div className="pagination-bar">
               <button

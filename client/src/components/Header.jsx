@@ -5,6 +5,7 @@ export default function Header({ lang, setLang, t, savedCount, selectedCount, on
   const location = useLocation();
   const navigate = useNavigate();
   const isOwner = location.pathname.startsWith('/owner');
+  const isHome = location.pathname === '/' || location.pathname.startsWith('/product/');
 
   const scrollToSection = (e, sectionId) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ export default function Header({ lang, setLang, t, savedCount, selectedCount, on
             <a
               href="/#home"
               onClick={(e) => scrollToSection(e, 'home')}
-              className={`nav-link ${!isOwner ? 'active' : ''}`}
+              className={`nav-link ${isHome ? 'active' : ''}`}
             >
               {t.navHome}
             </a>
